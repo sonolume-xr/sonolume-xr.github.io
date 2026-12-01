@@ -260,6 +260,9 @@ dialog img {display:block;max-width:100%;max-height:78vh;object-fit:contain;marg
 .def .num {display:block;color:#77562e;font-size:2.4rem;font-weight:650;line-height:1.05;margin-bottom:.55rem}
 .def .step-tag {display:block;font-size:1rem;color:var(--muted);font-weight:550;margin:.12rem 0}
 .def p {margin-top:.75rem}
+.levels-video {margin-top:clamp(1.75rem,4vw,3.25rem)}
+.levels-video h3 {margin-bottom:.75rem;font-size:clamp(1.2rem,2vw,1.5rem)}
+.levels-video video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#252520;border-radius:.65rem}
 .tabletop-comparison {position:relative;margin-top:1.1rem}
 .tabletop-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.5rem}
 .tabletop-grid figure {margin:0;min-width:0}
@@ -426,7 +429,14 @@ dialog img {display:block;max-width:100%;max-height:78vh;object-fit:contain;marg
 <li class="def"><h3><span class="num">L2</span><span class="sr-only"> · </span>头部追踪<span class="sr-only">｜</span><span class="step-tag">实时还原声音方向</span></h3><p>系统根据你的头部姿态实时更新双耳信号。想象房间里有一台音箱，当你移动或转头时，双耳听到的声音会随之动态变化，让你清晰感知声音来自音箱所在的真实方位。</p></li>
 <li class="def"><h3><span class="num">L3</span><span class="sr-only"> · </span>几何声学<span class="sr-only">｜</span><span class="step-tag">模拟环境的听感</span></h3><p>系统结合房间的几何结构与表面材质，通过声线追踪（Audio Ray Tracing）等技术，模拟反射、遮挡与混响等声学效果。同一个声音，在空旷房间里会有明显的混响甚至回声；铺上地毯后，余音便会随之减轻。</p></li>
 <li class="def"><h3><span class="num">L4</span><span class="sr-only"> · </span>波动声学<span class="sr-only">｜</span><span class="step-tag">真实世界的声音</span></h3><p>系统理解真实环境并模拟声波在空间中的物理传播，还原衍射、复杂遮挡等声学现象。当你走到墙角后，虽然看不见音箱，音乐依然听得见——低频更容易绕过墙角，高频衰减得更多，声音听起来就像在真实房间里一样自然变暗。</p></li>
-</ol></div></section>
+</ol>
+<section class="levels-video" id="levels-video" aria-labelledby="levels-video-title">
+<h3 id="levels-video-title">L1–L4 空间音频对比试听</h3>
+<video controls playsinline preload="none" width="1920" height="1080" poster="media/wall-ab-poster.webp" aria-labelledby="levels-video-title">
+  <source src="media/Sonolume-L1-L4-Wall-AB-1080p.mp4" type="video/mp4">
+  <a href="media/Sonolume-L1-L4-Wall-AB-1080p.mp4">打开对比试听视频</a>
+</video>
+</section></div></section>
 <section class="major" id="controls"><div class="wrap"><h2>操作说明</h2><div class="panel-map"><div><h3>先找到客厅、L1 和单声源</h3><p>下图已选好这三项。在头显里点播控条左端的播放键，就能开始试听。在本页点面板中的任一区域，可跳到对应的操作说明。</p></div><div class="map"><img src="images/panel.jpg" width="1350" height="804" alt="控制面板渲染图。顶部为场景，下面依次是声音和显示设置、播控、音量及把手。"><a href="#ui-rooms" aria-label="顶部的五扇窗：场景选择" title="场景选择" style="left:1.9259259259259258%;top:2.3631840796019903%;width:96.37037037037037%;height:28.731343283582092%"></a>
 <a href="#ui-level" aria-label="第二行左侧：声音级别" title="声音级别" style="left:1.9259259259259258%;top:32.58706467661692%;width:38.666666666666664%;height:18.159203980099505%"></a>
 <a href="#ui-content" aria-label="第二行中间：声音内容" title="声音内容" style="left:41.03703703703704%;top:32.58706467661692%;width:29.11111111111111%;height:18.159203980099505%"></a>
