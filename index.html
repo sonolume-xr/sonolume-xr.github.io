@@ -213,8 +213,12 @@ h1,h2,h3{break-after:avoid}
 .def .num{display:block;color:#77562e;font-size:2.4rem;font-weight:650;line-height:1.05;margin-bottom:.55rem}
 .def .step-tag{display:block;font-size:1rem;color:var(--muted);font-weight:550;margin:.12rem 0}
 .def p{margin-top:.75rem}
-.levels-video{margin-top:clamp(1.75rem,4vw,3.25rem)}
-.levels-video video,.pmax-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#252520;border-radius:.65rem}
+section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
+.demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1rem}
+.demo-grid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#252520;border-radius:.65rem}
+.demo-grid figcaption{font-size:.95rem;font-weight:650;color:inherit}
+.demo-grid .credit{display:block;margin-top:.3rem;font-weight:400}
+@media (max-width:760px){.demo-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
 .tabletop-comparison{position:relative;margin-top:1.1rem}
 .tabletop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.5rem}
 .tabletop-grid figure{margin:0;min-width:0}
@@ -343,6 +347,31 @@ h1,h2,h3{break-after:avoid}
     <button class="cover-wave-toggle" type="button">暂停声波</button>
   </div>
 </div>
+<section class="major app-demos" id="demos" aria-labelledby="demos-title"><div class="wrap">
+<h2 id="demos-title">实机演示</h2>
+<div class="demo-grid">
+<figure id="levels-video">
+<video controls playsinline preload="none" width="1920" height="1080" poster="media/levels-demo-poster.webp" aria-labelledby="demo-living-caption">
+  <source src="media/Sonolume-L1-L4-Demo-1080p.mp4" type="video/mp4">
+  <a href="media/Sonolume-L1-L4-Demo-1080p.mp4">打开客厅演示</a>
+</video>
+<figcaption id="demo-living-caption">在客厅看见声场</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" width="1920" height="1080" poster="media/wall-ab-poster.webp" aria-labelledby="demo-wall-caption">
+  <source src="media/Sonolume-L1-L4-Wall-AB-1080p.mp4" type="video/mp4">
+  <a href="media/Sonolume-L1-L4-Wall-AB-1080p.mp4">打开隔墙试听</a>
+</video>
+<figcaption id="demo-wall-caption">隔墙试听四种渲染（L1–L4）</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" width="1920" height="1080" poster="media/pmax-sol-levante-poster.webp" aria-labelledby="demo-pmax-caption">
+  <source src="media/Sonolume-PMAX-Sol-Levante-1080p.mp4" type="video/mp4">
+  <a href="media/Sonolume-PMAX-Sol-Levante-1080p.mp4">打开《Sol Levante》播放演示</a>
+</video>
+<figcaption><span id="demo-pmax-caption">在 PMAX 影院观看《Sol Levante》</span><span class="credit">《Sol Levante》（2020），Netflix 与 Production I.G。<a href="https://opencontent.netflix.com/">影片素材来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+</figure>
+</div></div></section>
 <section class="major" id="levels"><div class="wrap"><div class="levels-heading"><h2>空间音频等级</h2><div class="platform-heading"><h3><span lang="en">PICO</span> 空间音频</h3><p class="platform-capability">首个L4级实时空间音频渲染器</p></div></div>
 <div class="tabletop-comparison">
 <div class="tabletop-grid">
@@ -362,12 +391,7 @@ h1,h2,h3{break-after:avoid}
 <li class="def"><h3><span class="num">L3</span><span class="sr-only"> · </span>几何声学<span class="sr-only">｜</span><span class="step-tag">模拟环境的听感</span></h3><p>系统结合房间的几何结构与表面材质，通过声线追踪（Audio Ray Tracing）等技术，模拟反射、遮挡与混响等声学效果。同一个声音，在空旷房间里会有明显的混响甚至回声；铺上地毯后，余音便会随之减轻。</p></li>
 <li class="def"><h3><span class="num">L4</span><span class="sr-only"> · </span>波动声学<span class="sr-only">｜</span><span class="step-tag">真实世界的声音</span></h3><p>系统理解真实环境并模拟声波在空间中的物理传播，还原衍射、复杂遮挡等声学现象。当你走到墙角后，虽然看不见音箱，音乐依然听得见——低频更容易绕过墙角，高频衰减得更多，声音听起来就像在真实房间里一样自然变暗。</p></li>
 </ol>
-<div class="levels-video" id="levels-video">
-<video controls playsinline preload="none" width="1920" height="1080" poster="media/levels-demo-poster.webp" aria-label="声象空间音频试听演示">
-  <source src="media/Sonolume-L1-L4-Demo-1080p.mp4" type="video/mp4">
-  <a href="media/Sonolume-L1-L4-Demo-1080p.mp4">打开对比试听视频</a>
-</video>
-</div></div></section>
+</div></section>
 <section class="major" id="controls"><div class="wrap"><h2>操作说明</h2><div class="panel-map"><div><h3>先找到客厅、L1 和单声源</h3><p>下图已选好这三项。在头显里点播控条左端的播放键，就能开始试听。在本页点面板中的任一区域，可跳到对应的操作说明。</p></div><div class="map"><img decoding="async" loading="lazy" src="images/panel.webp" width="1350" height="804" alt="控制面板渲染图。顶部为场景，下面依次是声音和显示设置、播控、音量及把手。"><a href="#ui-rooms" aria-label="顶部的五扇窗：场景选择" title="场景选择" style="left:1.9259259259259258%;top:2.3631840796019903%;width:96.37037037037037%;height:28.731343283582092%"></a>
 <a href="#ui-level" aria-label="第二行左侧：声音级别" title="声音级别" style="left:1.9259259259259258%;top:32.58706467661692%;width:38.666666666666664%;height:18.159203980099505%"></a>
 <a href="#ui-content" aria-label="第二行中间：声音内容" title="声音内容" style="left:41.03703703703704%;top:32.58706467661692%;width:29.11111111111111%;height:18.159203980099505%"></a>
@@ -418,12 +442,7 @@ h1,h2,h3{break-after:avoid}
 <figure><div class="hand-stage"><span class="pinch-pose"><img decoding="async" loading="lazy" src="images/virtual-pinch.webp" width="322" height="420" alt="声象的 PICO 左手模型，食指与拇指捏合"><i class="orb"></i></span></div><figcaption><b>单手捏住并移动</b><p>拇指与食指捏合后保持，移动手掌，把手或光球会随手移动。两指分开，物体留在当前位置。</p></figcaption></figure>
 <figure><div class="hand-stage paired-hands" role="img" aria-label="声象的 PICO 左右手模型分别捏合，向两侧拉开"><img decoding="async" loading="lazy" src="images/virtual-pinch.webp" width="322" height="420" alt=""><span aria-hidden="true">↔</span><img decoding="async" loading="lazy" src="images/virtual-pinch-right.webp" width="316" height="420" alt=""></div><figcaption><b>双手调整沙盘</b><p>看向沙盘，两手分别捏合。拉开双手放大，靠拢缩小。一手向前、另一手向后可水平旋转。</p></figcaption></figure>
 </div></div></article>
-<section id="films" aria-labelledby="films-title"><h3 id="films-title">影片一览</h3><p class="section-intro">选客厅，用电视播放。选最右侧的「影院」，用 PMAX 银幕播放。其他场景保留播控布局，选片入口置灰。</p><div class="movie"><div><figure class="figure pmax-video">
-<video controls playsinline preload="none" width="1920" height="1080" poster="media/pmax-sol-levante-poster.webp" aria-label="PMAX 影院《Sol Levante》播放演示">
-  <source src="media/Sonolume-PMAX-Sol-Levante-1080p.mp4" type="video/mp4">
-  <a href="media/Sonolume-PMAX-Sol-Levante-1080p.mp4">打开《Sol Levante》播放演示</a>
-</video>
-<figcaption>PMAX 影院 · 《Sol Levante》播放演示。</figcaption></figure><p class="credit">《Sol Levante》（2020），Netflix 与 Production I.G。<a href="https://opencontent.netflix.com/">影片素材来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div>
+<section id="films" aria-labelledby="films-title"><h3 id="films-title">在声象中观看影片</h3><p class="section-intro">选客厅，用电视播放。选最右侧的「影院」，用 PMAX 银幕播放。其他场景保留播控布局，选片入口置灰。</p><div class="movie"><div><figure class="figure"><a class="photo-link" href="images/cinema-sol-levante.webp" aria-label="放大图片：PMAX 影院银幕正在播放《Sol Levante》"><img decoding="async" src="images/cinema-sol-levante.webp" width="1600" height="1000" loading="lazy" alt="PMAX 影院银幕正在播放《Sol Levante》"></a><figcaption>PMAX 影院 · 《Sol Levante》实际播放画面。</figcaption></figure></div>
 <div><h4>选片与换片</h4><div class="movie-block"><div class="movie-ui film-ui">
 <figure><div class="mode-strip" role="img" aria-label="单声源、多声源均未选中，最右侧的外部素材已选中"><span class="face"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-one"></use></svg></span><span class="face"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-four"></use></svg></span><span class="face is-on"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-media"></use></svg></span></div><figcaption><b>选片</b> · 声音内容最右侧的小屏幕</figcaption></figure>
 <figure><div class="film-rail" role="img" aria-label="播控条中最右侧的文件夹为换片入口"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg><span>00:00</span><span class="rail-progress" aria-hidden="true"></span><span>00:00</span><span class="folder-focus"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-folder"></use></svg></span></div><figcaption><b>换片</b> · 播控条最右侧的文件夹</figcaption></figure>
