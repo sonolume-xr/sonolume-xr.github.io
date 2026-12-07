@@ -70,8 +70,7 @@ h2{font-size:clamp(1.85rem,3.5vw,3.05rem);letter-spacing:-.04em}
 @media (max-width:640px){.scene-comparison{grid-template-columns:1fr}
 }
 .movie{display:grid;grid-template-columns:1.07fr .93fr;align-items:start;gap:2rem}
-#films{margin-top:2.75rem}
-#films>h3{font-size:clamp(1.5rem,2.5vw,2rem)}
+.film-details{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
 .movie h4{font-size:1.25rem}
 .movie-block{margin:1rem 0}
 .film-package ol{padding-inline-start:1.4rem}
@@ -214,11 +213,21 @@ h1,h2,h3{break-after:avoid}
 .def .step-tag{display:block;font-size:1rem;color:var(--muted);font-weight:550;margin:.12rem 0}
 .def p{margin-top:.75rem}
 section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
-.demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1rem}
-.demo-grid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#252520;border-radius:.65rem}
-.demo-grid figcaption{font-size:.95rem;font-weight:650;color:inherit}
-.demo-grid .credit{display:block;margin-top:.3rem;font-weight:400}
-@media (max-width:760px){.demo-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
+.demo-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.demo-controls:not([hidden]){display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+.demo-controls button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:inherit;font-size:1.25rem;cursor:pointer}
+.demo-controls button:hover{background:#f0ece3}
+.demo-position{font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.demo-track{position:relative;display:flex;gap:clamp(.5rem,1.2vw,1rem);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:1rem}
+.demo-track>figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.demo-track.is-enhanced>figure{flex-basis:82%}
+.demo-track.is-enhanced>figure:not(.is-current){opacity:.68;cursor:pointer}
+.demo-track.is-enhanced>figure:not(.is-current) video{pointer-events:none}
+.demo-track.is-enhanced>figure:not(.is-current) figcaption{visibility:hidden}
+.demo-track video,.demo-track img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#252520;border-radius:.65rem}
+.demo-track figcaption{font-size:.95rem;font-weight:650;color:inherit}
+.demo-track .credit{display:block;margin-top:.3rem;font-weight:400}
+@media print{.demo-controls:not([hidden]){display:none}.demo-track{display:block;overflow:visible}.demo-track.is-enhanced>figure{opacity:1}.demo-track.is-enhanced>figure figcaption{visibility:visible}.demo-track>figure[aria-hidden="true"]{display:none}.demo-track>figure+figure{margin-top:1rem}}
 .tabletop-comparison{position:relative;margin-top:1.1rem}
 .tabletop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.5rem}
 .tabletop-grid figure{margin:0;min-width:0}
@@ -348,8 +357,15 @@ section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
   </div>
 </div>
 <section class="major app-demos" id="demos" aria-labelledby="demos-title"><div class="wrap">
+<div class="demo-heading">
 <h2 id="demos-title">实机演示</h2>
-<div class="demo-grid">
+<div class="demo-controls" hidden>
+  <button type="button" data-demo-step="-1" aria-controls="demo-track" aria-label="上一段演示">←</button>
+  <span class="demo-position" aria-live="polite">1 / 3</span>
+  <button type="button" data-demo-step="1" aria-controls="demo-track" aria-label="下一段演示">→</button>
+</div>
+</div>
+<div class="demo-track" id="demo-track" role="group" aria-label="演示视频，可左右滑动切换" tabindex="0">
 <figure id="levels-video">
 <video controls playsinline preload="none" width="1920" height="1080" poster="media/levels-demo-poster.webp" aria-labelledby="demo-living-caption">
   <source src="media/Sonolume-L1-L4-Demo-1080p.mp4?v=2" type="video/mp4">
@@ -360,9 +376,9 @@ section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
 <figure>
 <video controls playsinline preload="none" width="1920" height="1080" poster="media/wall-ab-poster.webp" aria-labelledby="demo-wall-caption">
   <source src="media/Sonolume-L1-L4-Wall-AB-1080p.mp4" type="video/mp4">
-  <a href="media/Sonolume-L1-L4-Wall-AB-1080p.mp4">打开隔墙试听</a>
+  <a href="media/Sonolume-L1-L4-Wall-AB-1080p.mp4">打开 L1-L4 对比视频</a>
 </video>
-<figcaption id="demo-wall-caption">隔墙试听四种渲染（L1–L4）</figcaption>
+<figcaption id="demo-wall-caption">L1-L4 对比</figcaption>
 </figure>
 <figure>
 <video controls playsinline preload="none" width="1920" height="1080" poster="media/pmax-sol-levante-poster.webp" aria-labelledby="demo-pmax-caption">
@@ -431,7 +447,7 @@ section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
 <a class="photo-link" href="images/display-tabletop.webp" aria-label="放大图片：电视前方出现沙盘、听者箭头和声源标记"><img decoding="async" loading="lazy" width="1120" height="700" src="images/display-tabletop.webp" alt="电视前方出现沙盘、听者箭头和声源标记"></a></figure></div><p>看电视前方的缩比房间。开启后能看到沙盘里的听者箭头和声源标记。</p></div>
 </fieldset>
 </article>
-<article id="ui-player" class="module"><h3>播放与选片</h3><div class="slice-stage"><div class="slice" role="img" aria-label="播放与选片的面板渲染" style="--ratio:1302/145;--size:103.6866% 554.4828%;--pos:54.1667% 64.1882%;--limit:1302px"></div></div><p>左端控制播放和暂停，中间的进度条用于影片跳转，右端的文件夹用于选片或换片。播放键也控制内置的单声源和多声源。</p><p><a href="#films">查看影片一览与选片步骤</a></p></article>
+<article id="ui-player" class="module"><h3>播放与选片</h3><div class="slice-stage"><div class="slice" role="img" aria-label="播放与选片的面板渲染" style="--ratio:1302/145;--size:103.6866% 554.4828%;--pos:54.1667% 64.1882%;--limit:1302px"></div></div><p>左端控制播放和暂停，中间的进度条用于影片跳转，右端的文件夹用于选片或换片。播放键也控制内置的单声源和多声源。</p><p><a href="#films">查看选片和播放步骤</a></p></article>
 <article id="ui-gain" class="module"><h3>输出音量</h3><div class="slice-stage"><div class="slice" role="img" aria-label="输出音量的面板渲染" style="--ratio:1302/142;--size:103.6866% 566.1972%;--pos:54.1667% 87.6133%;--limit:1302px"></div></div><p>调整声象的输出音量，范围为 0%–200%，中点 100% 是原始音量。</p></article>
 <article id="ui-handle" class="module"><h3>移动面板与沙盘</h3><div class="slice-stage"><div class="slice" role="img" aria-label="移动面板与沙盘的面板渲染" style="--ratio:353/60;--size:382.4363% 1340.0000%;--pos:50.0502% 99.5968%;--limit:235px"></div></div><p>指向面板或沙盘下方的白色把手，按住扳机移动手柄，松开放下。用手势时，看向把手并捏住移动。</p></article></div>
 <article class="grab" id="grabbing"><h3>拿起沙盘与声源</h3>
@@ -442,14 +458,14 @@ section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
 <figure><div class="hand-stage"><span class="pinch-pose"><img decoding="async" loading="lazy" src="images/virtual-pinch.webp" width="322" height="420" alt="声象的 PICO 左手模型，食指与拇指捏合"><i class="orb"></i></span></div><figcaption><b>单手捏住并移动</b><p>拇指与食指捏合后保持，移动手掌，把手或光球会随手移动。两指分开，物体留在当前位置。</p></figcaption></figure>
 <figure><div class="hand-stage paired-hands" role="img" aria-label="声象的 PICO 左右手模型分别捏合，向两侧拉开"><img decoding="async" loading="lazy" src="images/virtual-pinch.webp" width="322" height="420" alt=""><span aria-hidden="true">↔</span><img decoding="async" loading="lazy" src="images/virtual-pinch-right.webp" width="316" height="420" alt=""></div><figcaption><b>双手调整沙盘</b><p>看向沙盘，两手分别捏合。拉开双手放大，靠拢缩小。一手向前、另一手向后可水平旋转。</p></figcaption></figure>
 </div></div></article>
-<section id="films" aria-labelledby="films-title"><h3 id="films-title">在声象中观看影片</h3><p class="section-intro">选客厅，用电视播放。选最右侧的「影院」，用 PMAX 银幕播放。其他场景保留播控布局，选片入口置灰。</p><div class="movie"><div><figure class="figure"><a class="photo-link" href="images/cinema-sol-levante.webp" aria-label="放大图片：PMAX 影院银幕正在播放《Sol Levante》"><img decoding="async" src="images/cinema-sol-levante.webp" width="1600" height="1000" loading="lazy" alt="PMAX 影院银幕正在播放《Sol Levante》"></a><figcaption>PMAX 影院 · 《Sol Levante》实际播放画面。</figcaption></figure></div>
+<section class="grab" id="films" aria-labelledby="films-title"><h3 id="films-title">在声象中观看影片</h3><p class="section-intro">选客厅，用电视播放。选最右侧的「影院」，用 PMAX 银幕播放。其他场景保留播控布局，选片入口置灰。</p><div class="movie"><div><figure class="figure"><a class="photo-link" href="images/cinema-sol-levante.webp" aria-label="放大图片：PMAX 影院银幕正在播放《Sol Levante》"><img decoding="async" src="images/cinema-sol-levante.webp" width="1600" height="1000" loading="lazy" alt="PMAX 影院银幕正在播放《Sol Levante》"></a><figcaption>PMAX 影院 · 《Sol Levante》实际播放画面。</figcaption></figure></div>
 <div><h4>选片与换片</h4><div class="movie-block"><div class="movie-ui film-ui">
 <figure><div class="mode-strip" role="img" aria-label="单声源、多声源均未选中，最右侧的外部素材已选中"><span class="face"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-one"></use></svg></span><span class="face"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-four"></use></svg></span><span class="face is-on"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-media"></use></svg></span></div><figcaption><b>选片</b> · 声音内容最右侧的小屏幕</figcaption></figure>
 <figure><div class="film-rail" role="img" aria-label="播控条中最右侧的文件夹为换片入口"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg><span>00:00</span><span class="rail-progress" aria-hidden="true"></span><span>00:00</span><span class="folder-focus"><svg class="glyph" aria-hidden="true" focusable="false"><use href="#icon-folder"></use></svg></span></div><figcaption><b>换片</b> · 播控条最右侧的文件夹</figcaption></figure>
 </div></div>
 <ol><li>首次选片，点声音内容区右端的<strong>小屏幕</strong>。更换影片，点播控条右端的<strong>文件夹</strong>。两处都打开系统文件管理器。</li><li>进入内部存储的 <b>Movies</b> 或文件所在目录。选择 MP4、MOV，或包含视频与 ADM WAV 的兼容 TAR 包。示例影片是 <code>SolLevante.tar</code>。<a href="#film-package">如何制作这个 TAR</a></li><li>回到声象，点播放键开始观看。拖动进度条可跳到指定位置。</li></ol>
-</div></div><div class="grab"><h4 class="film-subtitle">在沙盘里看影片声场</h4><p>点亮「场景声源」和「沙盘模型」，可以在房间和沙盘里找到相应的对象或声道位置。外部影片的沙盘只显示位置。MP4、MOV 按 2.0 或 5.1 声道布局播放，5.1 的低频效果声道（LFE）直接输出。ADM 影片按音频对象的位置呈现。</p></div>
-<article class="grab film-package" id="film-package"><h4 class="film-subtitle">从 Netflix 素材制作《Sol Levante》TAR</h4>
+</div></div><div class="film-details"><h4 class="film-subtitle">在沙盘里看影片声场</h4><p>点亮「场景声源」和「沙盘模型」，可以在房间和沙盘里找到相应的对象或声道位置。外部影片的沙盘只显示位置。MP4、MOV 按 2.0 或 5.1 声道布局播放，5.1 的低频效果声道（LFE）直接输出。ADM 影片按音频对象的位置呈现。</p></div>
+<article class="film-details film-package" id="film-package"><h4 class="film-subtitle">从 Netflix 素材制作《Sol Levante》TAR</h4>
 <ol>
 <li><strong>在电脑上下载画面和声音。</strong>打开 Netflix Open Content，在《Sol Levante》的 <span lang="en">Assets Available to Download</span> 中，从 <code>sdr</code> 目录取 SDR 版 MOV，从 <code>protools</code> 目录取 Atmos 音频包。<a href="https://opencontent.netflix.com/">Netflix 官方素材页</a> · <a href="https://s3.amazonaws.com/download.opencontent.netflix.com/SolLevante/sdr/SolLevante_SDR_UHD_24fps.mov">下载画面（MOV，16.1 GB）</a> · <a href="https://s3.amazonaws.com/download.opencontent.netflix.com/SolLevante/protools/ATMOS%20ADM%20%26%20DAMF%20Files.zip">下载音频（ZIP，2.6 GB）</a></li>
 <li><strong>准备两个文件。</strong>把 MOV 转成 1080p H.264 视频，保存为 <code>picture.mp4</code>。解压音频包，打开 <code>ATMOS ADM</code> 文件夹，把里面的 <code>sollevante_lp_v01_DAMF_Nearfield_48k_24b_24.wav</code> 复制到视频旁，命名为 <code>audio.wav</code>。保留 WAV 原文件中的音频对象和位置数据。</li>
@@ -482,6 +498,87 @@ tar -cf SolLevante.tar picture.mp4 audio.wav</code></pre></details></article></s
 </main>
 <dialog id="viewer" aria-labelledby="view-title"><header><p id="view-title"></p><button type="button" autofocus>关闭</button></header><img alt=""><canvas width="1536" height="1080" hidden aria-hidden="true"></canvas></dialog>
 <script>
+{
+  const track = document.getElementById('demo-track');
+  const controls = document.querySelector('.demo-controls');
+  const position = controls.querySelector('.demo-position');
+  const videos = [...track.querySelectorAll('video')];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function createPreview(video) {
+    const preview = document.createElement('figure');
+    const poster = new Image();
+    poster.src = video.poster;
+    poster.alt = '';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.append(poster);
+    return preview;
+  }
+
+  track.prepend(createPreview(videos.at(-1)));
+  track.append(createPreview(videos[0]));
+  const slides = [...track.children];
+  let current = 1;
+  let settleTimer;
+  track.classList.add('is-enhanced');
+
+  function center(slide) {
+    return slide.offsetLeft + slide.offsetWidth / 2;
+  }
+
+  function show(index, behavior = 'auto') {
+    track.scrollTo({left: center(slides[index]) - track.clientWidth / 2, behavior});
+  }
+
+  function updatePosition() {
+    const midpoint = track.scrollLeft + track.clientWidth / 2;
+    current = slides.reduce((closest, slide, index) =>
+      Math.abs(center(slide) - midpoint) < Math.abs(center(slides[closest]) - midpoint) ? index : closest, current);
+    const videoIndex = (current - 1 + videos.length) % videos.length;
+    const count = (videoIndex + 1) + ' / ' + videos.length;
+    if (position.textContent !== count) position.textContent = count;
+    slides.forEach((slide, index) => slide.classList.toggle('is-current', index === current));
+    videos.forEach((video, index) => {
+      const showing = index + 1 === current;
+      if (video.controls !== showing) video.controls = showing;
+      video.inert = !showing;
+      if (!showing && !video.paused) video.pause();
+    });
+  }
+
+  function settle() {
+    if (current === 0) show(videos.length);
+    if (current === slides.length - 1) show(1);
+    updatePosition();
+  }
+
+  function move(step) {
+    settle();
+    show(current + step, reducedMotion.matches ? 'auto' : 'smooth');
+  }
+
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => move(Number(button.dataset.demoStep)));
+  });
+  track.addEventListener('click', event => {
+    const index = slides.indexOf(event.target.closest('figure'));
+    if (index === current - 1 || index === current + 1) move(index < current ? -1 : 1);
+  });
+  track.addEventListener('scroll', () => {
+    updatePosition();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 160);
+  }, {passive: true});
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  show(current);
+  updatePosition();
+  controls.hidden = false;
+}
 const orbButton = document.getElementById('cover-orb-button');
 const orb = orbButton.closest('.cover-orb');
 const orbFlash = orb.querySelector('.cover-flash');
