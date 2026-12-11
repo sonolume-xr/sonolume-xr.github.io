@@ -189,6 +189,9 @@ h1,h2,h3{break-after:avoid}
 .cover-tagline{display:flex;align-items:center;gap:.7em;margin-top:.85rem;color:#555a5c;font-size:clamp(1.125rem,1.75vw,1.55rem);font-weight:500;line-height:1.4;letter-spacing:.015em}
 .cover-tagline .chinese-name{letter-spacing:.13em}
 .cover-tagline [lang=en]{border-inline-start:1px solid #a6a49b;padding-inline-start:.7em}
+.cover-release-links{margin-top:1.15rem;font-size:.9rem}
+.cover-release-links a{display:inline-flex;align-items:center;min-height:44px;background:var(--sheet)}
+.cover-release-note{margin-top:.45rem;color:var(--muted);font-size:.84rem}
 .cover-wave-controls:not([hidden]){display:flex;align-items:center;gap:.7rem;padding-block:.24rem .8rem;color:#554e43;font-size:.83rem;line-height:1.4}
 .cover-wave-toggle{background:#faf9f5e6;border:1px solid #b7ac99;border-radius:20px;white-space:nowrap;min-height:2.25rem;margin-inline-start:auto;padding:.3rem .8rem;cursor:pointer}
 .cover-wave-toggle:hover,.cover-wave-toggle:focus-visible{background:#eee7da;outline-color:#79552f}
@@ -350,6 +353,11 @@ section.app-demos{padding-block:clamp(1.75rem,4vw,3rem)}
     <div class="cover-copy">
       <h1 class="cover-name" aria-label="SonoLume 声象"><span class="cover-latin" lang="en">Son<span class="cover-orb"><span class="cover-orb-letter">o</span><span class="cover-flash" aria-hidden="true"></span><button class="cover-orb-button" id="cover-orb-button" type="button" lang="zh-CN" aria-label="点亮光球"></button></span><span class="cover-lume">Lume</span></span></h1>
       <p class="cover-tagline"><span class="chinese-name">声象</span><span lang="en">See the sound</span></p>
+      <nav class="chapter-index cover-release-links" aria-label="声象发布平台">
+        <a href="https://store.picoxr.com/cn/tab/2/163">PICO 商城</a>
+        <a href="https://developer.picoxr.com/zh/distribute/#distribute-vibe" lang="en">Vibe Lab</a>
+      </nav>
+      <p class="cover-release-note">在 PICO 头显的 Vibe Lab 中搜索「声象」。</p>
     </div>
   </div>
   <div class="wrap cover-wave-controls" hidden>
